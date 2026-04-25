@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Planner - Studixa</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #A7F3D0, #BAE6FD);
+            padding-top: 60px;
+            min-height: 100vh;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(52, 211, 153, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            60% {
+                opacity: 1;
+                transform: scale(1.02);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .animate-slide-left {
+            animation: slideInLeft 0.5s ease forwards;
+        }
+
+        .animate-slide-right {
+            animation: slideInRight 0.5s ease forwards;
+        }
+
+        .animate-bounce {
+            animation: bounceIn 0.4s ease forwards;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            border-bottom: 2px solid #34D399;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: #A7F3D0;
+            font-family: 'Syne', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .logo:hover {
+            color: #34D399;
+            transform: scale(1.02);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #94A3B8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #34D399;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn {
+            background: linear-gradient(90deg, #34D399, #38BDF8);
+            color: #064E3B !important;
+            padding: 8px 20px;
+            border-radius: 10px;
+            font-weight: 700 !important;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.05) !important;
+            box-shadow: 0 4px 12px rgba(52, 211, 153, 0.4);
+        }
+
+        /* ===== PAGE CONTAINER ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        /* ===== HEADER ===== */
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(52, 211, 153, 0.15);
+            color: #065F46;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 6px 16px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            color: #065F46;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #475569;
+            font-size: 1rem;
+        }
+
+        /* ===== TWO COLUMNS ===== */
+        .two-columns {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .column {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 28px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-title {
+            color: #065F46;
+            font-size: 1.3rem;
+            font-weight: 800;
+            border-left: 4px solid #34D399;
+            padding-left: 14px;
+            margin-bottom: 22px;
+        }
+
+        .card-title i {
+            color: #34D399;
+            margin-right: 8px;
+        }
+
+        /* ===== PLAN CARDS ===== */
+        .plan-item {
+            background: #F0FDFA;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 16px;
+            border: 1px solid #D1FAE5;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .plan-item:hover {
+            transform: translateX(6px);
+            background: #E6FFFA;
+            border-color: #34D399;
+        }
+
+        .plan-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 10px;
+        }
+
+        .plan-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #34D399, #38BDF8);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #064E3B;
+            transition: all 0.3s;
+        }
+
+        .plan-item:hover .plan-icon {
+            transform: scale(1.05) rotate(3deg);
+        }
+
+        .plan-name {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #065F46;
+        }
+
+        .plan-duration {
+            font-size: 11px;
+            color: #34D399;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .plan-desc {
+            font-size: 13px;
+            color: #475569;
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .select-btn {
+            background: transparent;
+            border: 1.5px solid #34D399;
+            color: #065F46;
+            padding: 6px 18px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .select-btn:hover {
+            background: #34D399;
+            color: white;
+            transform: scale(1.02);
+        }
+
+        /* ===== FORM ===== */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #065F46;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        label i {
+            color: #34D399;
+            margin-right: 6px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid #D1FAE5;
+            background: #F0FDFA;
+            font-size: 14px;
+            font-family: 'Nunito', sans-serif;
+            transition: all 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #34D399;
+            box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2);
+            background: white;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #34D399, #38BDF8);
+            color: #064E3B;
+            border: none;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 8px;
+        }
+
+        .generate-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(52, 211, 153, 0.3);
+        }
+
+        .generate-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* ===== SCHEDULE DISPLAY ===== */
+        .schedule-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 28px;
+            margin-top: 30px;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .schedule-title {
+            color: #065F46;
+            font-size: 1.3rem;
+            font-weight: 800;
+            border-left: 4px solid #34D399;
+            padding-left: 14px;
+            margin-bottom: 22px;
+        }
+
+        .week-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .week-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 14px;
+            background: #F0FDFA;
+            border-radius: 14px;
+            border-left: 3px solid #34D399;
+            transition: all 0.3s;
+            animation: fadeInUp 0.4s ease forwards;
+            opacity: 0;
+        }
+
+        .week-item:hover {
+            background: #E6FFFA;
+            transform: translateX(5px);
+        }
+
+        .week-day {
+            width: 100px;
+            font-weight: 800;
+            color: #065F46;
+        }
+
+        .week-tasks {
+            flex: 1;
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .week-tasks i {
+            color: #34D399;
+            width: 22px;
+        }
+
+        .summary-item {
+            background: #E6FFFA;
+            border-left-color: #38BDF8;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 50px;
+            color: #94A3B8;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #0f172a;
+            border-top: 2px solid #34D399;
+            padding: 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 50px;
+        }
+
+        .footer-logo {
+            color: #A7F3D0;
+            font-family: 'Syne', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            color: #64748B;
+            text-decoration: none;
+            font-size: 12px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #34D399;
+        }
+
+        .copyright {
+            color: #475569;
+            font-size: 11px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .two-columns {
+                flex-direction: column;
+            }
+
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .week-day {
+                width: 80px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links a span {
+                display: none;
+            }
+
+            .week-item {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .week-day {
+                width: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <div class="navbar">
+        <a href="index.html" class="logo"><i class="fas fa-graduation-cap"></i> Studixa</a>
+        <div class="nav-links">
+            <a href="index.html#features-section"><i class="fas fa-star"></i><span> Features</span></a>
+            <a href="Task5.html"><i class="fas fa-tasks"></i><span> Tasks</span></a>
+            <a href="study-planner.html" style="color:#34D399;"><i class="fas fa-calendar-week"></i><span>
+                    Planner</span></a>
+            <a href="profile.html"><i class="fas fa-user"></i><span> Profile</span></a>
+            <a href="login.html" class="nav-btn"><i class="fas fa-sign-in-alt"></i><span> Login</span></a>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="page-header animate-fade-up">
+            <div class="badge"><i class="fas fa-calendar-alt"></i> Study Planner</div>
+            <h1><i class="fas fa-road"></i> Create Your Study Roadmap</h1>
+            <p class="subtitle">Choose a ready-made plan or build your own custom schedule</p>
+        </div>
+
+        <!-- Two Columns -->
+        <div class="two-columns">
+
+            <!-- Left: Default Plans -->
+            <div class="column animate-slide-left">
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-book-open"></i> Default Study Plans</div>
+
+                    <div class="plan-item" onclick="selectDefaultPlan('cs')">
+                        <div class="plan-header">
+                            <div class="plan-icon"><i class="fas fa-laptop-code"></i></div>
+                            <div>
+                                <div class="plan-name">Computer Science</div>
+                                <div class="plan-duration"><i class="far fa-clock"></i> 8 weeks</div>
+                            </div>
+                        </div>
+                        <div class="plan-desc">Programming, Data Structures, Algorithms, Web Development</div>
+                        <button class="select-btn" onclick="event.stopPropagation(); selectDefaultPlan('cs')"><i
+                                class="fas fa-check-circle"></i> Select</button>
+                    </div>
+
+                    <div class="plan-item" onclick="selectDefaultPlan('medicine')">
+                        <div class="plan-header">
+                            <div class="plan-icon"><i class="fas fa-heartbeat"></i></div>
+                            <div>
+                                <div class="plan-name">Medical Studies</div>
+                                <div class="plan-duration"><i class="far fa-clock"></i> 10 weeks</div>
+                            </div>
+                        </div>
+                        <div class="plan-desc">Anatomy, Physiology, Pathology, Pharmacology</div>
+                        <button class="select-btn" onclick="event.stopPropagation(); selectDefaultPlan('medicine')"><i
+                                class="fas fa-check-circle"></i> Select</button>
+                    </div>
+
+                    <div class="plan-item" onclick="selectDefaultPlan('engineering')">
+                        <div class="plan-header">
+                            <div class="plan-icon"><i class="fas fa-microchip"></i></div>
+                            <div>
+                                <div class="plan-name">Engineering</div>
+                                <div class="plan-duration"><i class="far fa-clock"></i> 9 weeks</div>
+                            </div>
+                        </div>
+                        <div class="plan-desc">Math, Mechanics, Circuits, Thermodynamics</div>
+                        <button class="select-btn"
+                            onclick="event.stopPropagation(); selectDefaultPlan('engineering')"><i
+                                class="fas fa-check-circle"></i> Select</button>
+                    </div>
+
+                    <div class="plan-item" onclick="selectDefaultPlan('business')">
+                        <div class="plan-header">
+                            <div class="plan-icon"><i class="fas fa-chart-line"></i></div>
+                            <div>
+                                <div class="plan-name">Business & Marketing</div>
+                                <div class="plan-duration"><i class="far fa-clock"></i> 6 weeks</div>
+                            </div>
+                        </div>
+                        <div class="plan-desc">Economics, Accounting, Marketing, Management</div>
+                        <button class="select-btn" onclick="event.stopPropagation(); selectDefaultPlan('business')"><i
+                                class="fas fa-check-circle"></i> Select</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Custom Generator -->
+            <div class="column animate-slide-right">
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-magic"></i> Generate Custom Plan</div>
+                    <form id="customForm" onsubmit="event.preventDefault(); generateCustomPlan();">
+                        <div class="form-group">
+                            <label><i class="fas fa-graduation-cap"></i> Subject Name</label>
+                            <input type="text" id="subjectInput" placeholder="e.g., Data Science, Physics" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar-check"></i> Exam Date</label>
+                            <input type="date" id="examDateInput" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-hourglass-half"></i> Hours Per Week</label>
+                            <input type="number" id="weeklyHoursInput" placeholder="10-40 hours" min="1" max="70"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-chart-simple"></i> Difficulty</label>
+                            <select id="difficultySelect">
+                                <option value="beginner"><i class="fas fa-seedling"></i> Beginner (Easy)</option>
+                                <option value="intermediate" selected><i class="fas fa-chart-line"></i> Intermediate
+                                </option>
+                                <option value="advanced"><i class="fas fa-fire"></i> Advanced (Intense)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="generate-btn"><i class="fas fa-cogs"></i> Generate My Plan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Schedule Display -->
+        <div id="scheduleContainer" class="schedule-card">
+            <div class="schedule-title" id="scheduleTitle"><i class="fas fa-calendar-week"></i> Your Study Plan</div>
+            <div id="scheduleList" class="week-list"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <a href="studixa.html" class="footer-logo"><i class="fas fa-graduation-cap"></i> Studixa</a>
+        <div class="footer-links">
+            <a href="studixa.html#features-section">Features</a>
+            <a href="Task5.html">Tasks</a>
+            <a href="study-planner.html">Planner</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">Sign Up</a>
+        </div>
+        <div class="copyright"><i class="far fa-copyright"></i> 2025 Studixa. All rights reserved.</div>
+    </div>
+
+    <script>
+        // Default Plans Data
+        const defaultPlansData = {
+            cs: {
+                name: "Computer Science Roadmap",
+                weeks: {
+                    "Week 1": "Programming Fundamentals: Variables, Loops, Conditionals",
+                    "Week 2": "Functions, Arrays, and Basic Data Structures",
+                    "Week 3": "Object-Oriented Programming Concepts",
+                    "Week 4": "Advanced Data Structures (Stacks, Queues, Trees)",
+                    "Week 5": "Algorithms: Searching and Sorting",
+                    "Week 6": "Database Design and SQL",
+                    "Week 7": "Web Development: HTML, CSS, JavaScript",
+                    "Week 8": "Final Project and Review"
+                }
+            },
+            medicine: {
+                name: "Medical Studies Roadmap",
+                weeks: {
+                    "Week 1": "Anatomy: Skeletal and Muscular Systems",
+                    "Week 2": "Physiology: Cardiovascular and Respiratory",
+                    "Week 3": "Biochemistry: Metabolism and Enzymes",
+                    "Week 4": "Pathology: Disease Mechanisms",
+                    "Week 5": "Pharmacology: Drug Classifications",
+                    "Week 6": "Microbiology and Immunology",
+                    "Week 7": "Neurology and Endocrinology",
+                    "Week 8": "Clinical Medicine: Diagnosis",
+                    "Week 9": "Medical Ethics and Patient Care",
+                    "Week 10": "Final Review and Practice Exams"
+                }
+            },
+            engineering: {
+                name: "Engineering Roadmap",
+                weeks: {
+                    "Week 1": "Advanced Mathematics: Calculus and Algebra",
+                    "Week 2": "Engineering Mechanics: Statics and Dynamics",
+                    "Week 3": "Circuit Analysis and Electronics",
+                    "Week 4": "Thermodynamics and Heat Transfer",
+                    "Week 5": "Materials Science and Engineering",
+                    "Week 6": "Fluid Mechanics and Hydraulics",
+                    "Week 7": "Control Systems and Signal Processing",
+                    "Week 8": "Engineering Design and CAD",
+                    "Week 9": "Capstone Project and Exam Preparation"
+                }
+            },
+            business: {
+                name: "Business & Marketing Roadmap",
+                weeks: {
+                    "Week 1": "Economics: Micro and Macro Fundamentals",
+                    "Week 2": "Financial Accounting and Statements",
+                    "Week 3": "Marketing Principles and Consumer Behavior",
+                    "Week 4": "Management and Organizational Behavior",
+                    "Week 5": "Business Analytics and Data Interpretation",
+                    "Week 6": "Strategic Planning and Final Project"
+                }
+            }
+        };
+
+        // Select Default Plan
+        function selectDefaultPlan(planKey) {
+            const plan = defaultPlansData[planKey];
+            if (!plan) return;
+
+            let html = '';
+            let weekNum = 1;
+            for (let [week, tasks] of Object.entries(plan.weeks)) {
+                html += `
+                    <div class="week-item" style="animation-delay: ${weekNum * 0.05}s">
+                        <div class="week-day"><i class="fas fa-calendar-week"></i> ${week}</div>
+                        <div class="week-tasks"><i class="fas fa-book"></i> ${tasks}</div>
+                    </div>
+                `;
+                weekNum++;
+            }
+
+            document.getElementById('scheduleTitle').innerHTML = `<i class="fas fa-check-circle" style="color:#34D399"></i> ${plan.name}`;
+            document.getElementById('scheduleList').innerHTML = html;
+            document.getElementById('scheduleContainer').style.display = 'block';
+
+            // Smooth scroll and animation trigger
+            document.getElementById('scheduleContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            // Add animation to new items
+            document.querySelectorAll('.week-item').forEach((item, idx) => {
+                item.style.animation = `fadeInUp 0.4s ease ${idx * 0.05}s forwards`;
+            });
+        }
+
+        // Generate Custom Plan
+        function generateCustomPlan() {
+            const subject = document.getElementById('subjectInput').value.trim();
+            const examDate = document.getElementById('examDateInput').value;
+            let weeklyHours = parseInt(document.getElementById('weeklyHoursInput').value);
+            const difficulty = document.getElementById('difficultySelect').value;
+
+            if (!subject) {
+                alert('Please enter a subject name');
+                return;
+            }
+            if (!examDate) {
+                alert('Please select your exam date');
+                return;
+            }
+            if (!weeklyHours || weeklyHours < 1) {
+                alert('Please enter valid weekly hours (1-70)');
+                return;
+            }
+
+            // Calculate weeks until exam
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const exam = new Date(examDate);
+            const daysDiff = Math.ceil((exam - today) / (1000 * 60 * 60 * 24));
+            let weeksCount = Math.max(2, Math.ceil(daysDiff / 7));
+
+            // Adjust based on difficulty
+            let difficultyMultiplier = 1;
+            let difficultyLabel = '';
+            if (difficulty === 'beginner') {
+                difficultyMultiplier = 0.8;
+                difficultyLabel = 'Beginner Friendly';
+            } else if (difficulty === 'intermediate') {
+                difficultyMultiplier = 1;
+                difficultyLabel = 'Standard Pace';
+            } else {
+                difficultyMultiplier = 1.3;
+                difficultyLabel = 'Intensive Pace';
+            }
+
+            const adjustedHours = Math.round(weeklyHours * difficultyMultiplier);
+            const totalHours = weeksCount * adjustedHours;
+
+            // Build schedule HTML
+            let html = '';
+            for (let w = 1; w <= weeksCount; w++) {
+                let tasks = [];
+                if (w === 1) {
+                    tasks.push(`<i class="fas fa-flag-checkered"></i> Introduction to ${subject}`);
+                    tasks.push(`<i class="fas fa-book-open"></i> Core concepts overview (${Math.round(adjustedHours * 0.4)} hours)`);
+                    tasks.push(`<i class="fas fa-tools"></i> Set up study materials and resources`);
+                } else if (w === weeksCount) {
+                    tasks.push(`<i class="fas fa-star-of-life"></i> Final review of all topics (${Math.round(adjustedHours * 0.5)} hours)`);
+                    tasks.push(`<i class="fas fa-file-alt"></i> Practice exams and past papers (${Math.round(adjustedHours * 0.3)} hours)`);
+                    tasks.push(`<i class="fas fa-chalkboard-user"></i> Weak areas reinforcement`);
+                } else {
+                    tasks.push(`<i class="fas fa-chalkboard"></i> Study module ${w} of ${subject} (${Math.round(adjustedHours * 0.5)} hours)`);
+                    tasks.push(`<i class="fas fa-puzzle-piece"></i> Practice problems and exercises (${Math.round(adjustedHours * 0.3)} hours)`);
+                    tasks.push(`<i class="fas fa-sync-alt"></i> Review previous week's material`);
+                }
+
+                html += `
+                    <div class="week-item" style="animation-delay: ${w * 0.03}s">
+                        <div class="week-day"><i class="fas fa-calendar-week"></i> Week ${w}</div>
+                        <div class="week-tasks">
+                            ${tasks[0]}<br>
+                            ${tasks[1]}<br>
+                            ${tasks[2]}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Add summary
+            html += `
+                <div class="week-item summary-item" style="animation-delay: 0.5s">
+                    <div class="week-day"><i class="fas fa-chart-line"></i> Summary</div>
+                    <div class="week-tasks">
+                        <i class="fas fa-hourglass-half"></i> Total study time: ${totalHours} hours<br>
+                        <i class="fas fa-gauge-high"></i> ${difficultyLabel}<br>
+                        <i class="fas fa-calendar"></i> ${weeksCount} weeks until exam<br>
+                        <i class="fas fa-clock"></i> Recommended: ${Math.round(adjustedHours / 5)} hours/day, ${adjustedHours} hours/week
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('scheduleTitle').innerHTML = `<i class="fas fa-magic" style="color:#34D399"></i> Your Plan: ${subject}`;
+            document.getElementById('scheduleList').innerHTML = html;
+            document.getElementById('scheduleContainer').style.display = 'block';
+
+            document.getElementById('scheduleContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            document.querySelectorAll('.week-item').forEach((item, idx) => {
+                item.style.animation = `fadeInUp 0.4s ease ${idx * 0.03}s forwards`;
+            });
+        }
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('examDateInput').min = today;
+    </script>
+</body>
+
+</html>

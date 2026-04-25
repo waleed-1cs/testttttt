@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Studixa</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Syne:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #A7F3D0, #BAE6FD);
+            padding-top: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 60px);
+        }
+
+        /* Navigation Bar */
+        .main-navigation-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            border-bottom: 2px solid #34D399;
+            z-index: 1000;
+        }
+
+        .website-logo {
+            color: #A7F3D0;
+            font-family: 'Syne', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .website-logo:hover {
+            color: #34D399;
+        }
+
+        .navigation-links-container {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .navigation-links-container a {
+            color: #94A3B8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .navigation-links-container a:hover {
+            color: #34D399;
+        }
+
+        .login-nav-button,
+        .signup-nav-button {
+            background: linear-gradient(90deg, #34D399, #38BDF8);
+            color: #064E3B !important;
+            padding: 8px 20px;
+            border-radius: 10px;
+            font-weight: 700 !important;
+            transition: transform 0.3s, box-shadow 0.3s !important;
+        }
+
+        .login-nav-button:hover,
+        .signup-nav-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(52, 211, 153, 0.4);
+        }
+
+        /* Login Form */
+        .login-form-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px;
+            border-radius: 18px;
+            width: 340px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .login-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #065F46;
+            font-family: 'Syne', sans-serif;
+            font-size: 28px;
+        }
+
+        .input-with-icon {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #34D399;
+        }
+
+        .input-with-icon input {
+            width: 100%;
+            padding: 12px 12px 12px 38px;
+            border-radius: 10px;
+            border: 1px solid #D1FAE5;
+            background: #F0FDFA;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .input-with-icon input:focus {
+            outline: none;
+            border-color: #34D399;
+            box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.3);
+        }
+
+        .login-submit-button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: linear-gradient(90deg, #34D399, #38BDF8);
+            color: #064E3B;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Nunito', sans-serif;
+            transition: 0.3s;
+        }
+
+        .login-submit-button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .remember-me-checkbox {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #065F46;
+        }
+
+        .create-account-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #065F46;
+        }
+
+        .create-account-link a {
+            color: #0284C7;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .create-account-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <div class="main-navigation-bar">
+        <a href="index.html" class="website-logo"><i class="fas fa-graduation-cap"></i> Studixa</a>
+        <div class="navigation-links-container">
+            <a href="index.html#features-section"><i class="fas fa-star"></i> Features</a>
+            <a href="index.html#how-it-works-section"><i class="fas fa-question-circle"></i> How It Works</a>
+            <a href="Task5.html"><i class="fas fa-tasks"></i> Tasks</a>
+            <a href="study-planner.html"><i class="fas fa-calendar-week"></i> Planner</a>
+            <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+            <a href="login.html" class="login-nav-button"><i class="fas fa-sign-in-alt"></i> Login</a>
+            <a href="signup.html" class="signup-nav-button"><i class="fas fa-user-plus"></i> Sign Up</a>
+        </div>
+    </div>
+
+    <div class="login-form-container">
+        <h1 class="login-title"><i class="fas fa-sign-in-alt"></i> Login</h1>
+        <form id="loginForm" action="login.php" method="POST">
+            <div class="input-with-icon">
+                <i class="fas fa-envelope"></i>
+                <input type="email" name="Email" placeholder="Enter your email" required>
+            </div>
+            <div class="input-with-icon">
+                <i class="fas fa-lock"></i>
+                <input type="password" name="Password" placeholder="Enter your password" required>
+            </div>
+            <div class="remember-me-checkbox">
+                <input type="checkbox" id="rememberCheckbox" name="remember_me">
+                <label for="rememberCheckbox"><i class="fas fa-check-square"></i> Remember Me</label>
+            </div>
+            <button type="submit" class="login-submit-button"><i class="fas fa-sign-in-alt"></i> Login</button>
+            <div class="create-account-link">
+                Don't have an account? <a href="signup.html"><i class="fas fa-user-plus"></i> Create Account</a>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>

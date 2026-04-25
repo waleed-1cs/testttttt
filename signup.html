@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Studixa</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Syne:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #A7F3D0, #BAE6FD);
+            padding-top: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 60px);
+        }
+
+        /* Navigation Bar */
+        .main-navigation-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            border-bottom: 2px solid #34D399;
+            z-index: 1000;
+        }
+
+        .website-logo {
+            color: #A7F3D0;
+            font-family: 'Syne', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .website-logo:hover {
+            color: #34D399;
+        }
+
+        .navigation-links-container {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .navigation-links-container a {
+            color: #94A3B8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .navigation-links-container a:hover {
+            color: #34D399;
+        }
+
+        .login-nav-button,
+        .signup-nav-button {
+            background: linear-gradient(90deg, #34D399, #38BDF8);
+            color: #064E3B !important;
+            padding: 8px 20px;
+            border-radius: 10px;
+            font-weight: 700 !important;
+            transition: transform 0.3s, box-shadow 0.3s !important;
+        }
+
+        /* Signup Form */
+        .signup-form-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px;
+            border-radius: 18px;
+            width: 360px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .signup-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #065F46;
+            font-family: 'Syne', sans-serif;
+            font-size: 28px;
+        }
+
+        .input-with-icon {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #34D399;
+        }
+
+        .input-with-icon input,
+        .input-with-icon select {
+            width: 100%;
+            padding: 12px 12px 12px 38px;
+            border-radius: 10px;
+            border: 1px solid #D1FAE5;
+            background: #F0FDFA;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .input-with-icon input:focus,
+        .input-with-icon select:focus {
+            outline: none;
+            border-color: #34D399;
+            box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.3);
+        }
+
+        .form-label {
+            display: block;
+            color: #065F46;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 13px;
+        }
+
+        .signup-submit-button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: linear-gradient(90deg, #34D399, #38BDF8);
+            color: #064E3B;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Nunito', sans-serif;
+            transition: 0.3s;
+        }
+
+        .signup-submit-button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #065F46;
+        }
+
+        .login-link a {
+            color: #0284C7;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .password-info {
+            font-size: 11px;
+            color: #065F46;
+            margin-top: -10px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <div class="main-navigation-bar">
+        <a href="index.html" class="website-logo"><i class="fas fa-graduation-cap"></i> Studixa</a>
+        <div class="navigation-links-container">
+            <a href="index.html#features-section"><i class="fas fa-star"></i> Features</a>
+            <a href="index.html#how-it-works-section"><i class="fas fa-question-circle"></i> How It Works</a>
+            <a href="Task5.html"><i class="fas fa-tasks"></i> Tasks</a>
+            <a href="study-planner.html"><i class="fas fa-calendar-week"></i> Planner</a>
+            <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+            <a href="login.html" class="login-nav-button"><i class="fas fa-sign-in-alt"></i> Login</a>
+            <a href="signup.html" class="signup-nav-button"><i class="fas fa-user-plus"></i> Sign Up</a>
+        </div>
+    </div>
+
+    <div class="signup-form-container">
+        <h1 class="signup-title"><i class="fas fa-user-plus"></i> Sign Up</h1>
+        <form action="register.php" method="POST">
+            <div class="input-with-icon">
+                <i class="fas fa-user"></i>
+                <input type="text" name="username" placeholder="Username" required>
+            </div>
+            <div class="form-label"><i class="fas fa-globe"></i> Country</div>
+            <div class="input-with-icon">
+                <i class="fas fa-map-marker-alt"></i>
+                <select name="country" required>
+                    <option value="" disabled selected>Select your country</option>
+                    <option value="egypt">Egypt</option>
+                    <option value="saudi">Saudi Arabia</option>
+                    <option value="uae">UAE</option>
+                    <option value="usa">USA</option>
+                    <option value="uk">UK</option>
+                </select>
+            </div>
+            <div class="form-label"><i class="fas fa-birthday-cake"></i> Birthday</div>
+            <div class="input-with-icon">
+                <i class="fas fa-calendar-alt"></i>
+                <input type="date" name="birthday" required>
+            </div>
+            <div class="input-with-icon">
+                <i class="fas fa-envelope"></i>
+                <input type="email" name="email" placeholder="Email" required>
+            </div>
+            <div class="input-with-icon">
+                <i class="fas fa-key"></i>
+                <input type="password" name="password" placeholder="Password" required
+                    pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                    title="Must contain at least one number, one uppercase and lowercase letter, and at least 8 characters">
+            </div>
+            <div class="input-with-icon">
+                <i class="fas fa-check-circle"></i>
+                <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+            </div>
+            <div class="password-info">
+                <i class="fas fa-shield-alt"></i> Strong password required. Min. 8 characters
+            </div>
+            <button type="submit" class="signup-submit-button"><i class="fas fa-user-plus"></i> Sign Up</button>
+            <div class="login-link">
+                Already have an account? <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>
